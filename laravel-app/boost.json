@@ -1,7 +1,7 @@
 {
     "agents": [
-        "claude_code",
-        "opencode"
+        "copilot",
+        "antigravity"
     ],
     "cloud": true,
     "guidelines": true,
@@ -13,6 +13,7 @@
         "deploying-to-cloud",
         "laravel-best-practices",
         "testing-best-practices",
+        "mcp-development",
         "tailwindcss-development"
     ]
 }

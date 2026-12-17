@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build app image
+        run: docker compose build app
+
+      - name: Install Composer dependencies
+        run: docker compose run --rm --no-deps app composer install --no-interaction --prefer-dist
+
+      - name: Validate Composer manifest
+        run: docker compose run --rm --no-deps app composer validate --strict --no-check-publish
+
+      - name: Check formatting
+        run: docker compose run --rm --no-deps app vendor/bin/pint --test
+
+      - name: Run static analysis
+        run: docker compose run --rm --no-deps app vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+
+      - name: Run tests
+        run: docker compose run --rm --no-deps app php artisan test

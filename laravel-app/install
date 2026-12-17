@@ -1,0 +1,13 @@
+# add commands to manually delete session files and storage folders
+php artisan cache:clear
+php artisan config:clear
+php artisan view:clear
+php artisan route:clear
+php artisan storage:link
+php artisan key:generate
+find storage/framework/sessions ! -name ".gitignore" -type f -delete
+echo "  All cleared :)"
+php artisan migrate:fresh
+php -d memory_limit=1G artisan db:seed --class=WorldSeeder
+# php -d memory_limit=1G artisan world:install
+echo "  Database Seeded :)"

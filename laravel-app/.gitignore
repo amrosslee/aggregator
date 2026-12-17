@@ -24,5 +24,6 @@
 _ide_helper.php
 Homestead.json
 Homestead.yaml
-Thumbs.db
-.smart-index/
+npm-debug.log
+yarn-error.log
+/.fleet

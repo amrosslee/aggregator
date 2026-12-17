@@ -14,12 +14,15 @@ return [
     |
     */
 
-    'postmark' => [
-        'key' => env('POSTMARK_API_KEY'),
+    'mailgun' => [
+        'domain' => env('MAILGUN_DOMAIN'),
+        'secret' => env('MAILGUN_SECRET'),
+        'endpoint' => env('MAILGUN_ENDPOINT', 'api.mailgun.net'),
+        'scheme' => 'https',
     ],
 
-    'resend' => [
-        'key' => env('RESEND_API_KEY'),
+    'postmark' => [
+        'token' => env('POSTMARK_TOKEN'),
     ],
 
     'ses' => [
@@ -33,6 +36,25 @@ return [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
+    ],
+
+    'aviasales' => [
+        'token' => env('AVIASALES_TOKEN'),
+        'partner_id' => env('AVIASALES_PARTNER_ID'),
+    ],
+
+    'gotogate' => [
+        'token' => env('GOTOGATE_TOKEN'),
+        'username' => env('GOTOGATE_USERNAME'),
+        'password' => env('GOTOGATE_PASSWORD'),
+    ],
+
+    'kiwi' => [
+        'token' => env('KIWI_META_SEARCH_API_KEY'),
+    ],
+
+    'travelpayouts' => [
+        'token' => env('TRAVELPAYOUTS_TOKEN'),
     ],
 
 ];

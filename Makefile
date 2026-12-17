@@ -15,10 +15,13 @@ down:
 	docker compose down
 
 logs:
-	docker compose logs -f app web
+	docker compose logs -f app web node
 
 shell:
 	docker compose exec app bash
+
+node-shell:
+	docker compose exec node sh
 
 test:
 	docker compose exec app php artisan test

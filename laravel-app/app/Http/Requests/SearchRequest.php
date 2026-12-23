@@ -20,7 +20,7 @@ class SearchRequest extends FormRequest
             'destination' => ['required', 'regex:/^[A-Z]{3}$/', 'different:origin'],
             'date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
             'return_date' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:date'],
-            'adults' => ['sometimes', 'integer', 'min:1', 'max:9'],
+            'adults' => ['required', 'integer', 'min:1', 'max:9'],
             'cabin' => ['sometimes', 'in:economy,premium_economy,business,first'],
             'currency' => ['sometimes', 'regex:/^[A-Z]{3}$/'],
             /*

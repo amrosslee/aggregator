@@ -200,3 +200,19 @@ Note: confirm the old project's license/ownership allows you to reference it pub
 - [ ] Interactive or static API docs
 - [ ] Audit document showing what was improved and why
 - [ ] No secrets in repo history
+
+---
+
+## Repository implementation notes
+
+These notes capture current repository-specific caveats that should not obscure the public README:
+
+- Docker is the preferred validation path. Run Laravel, Composer, Pint, PHPStan/Larastan, tests, and endpoint checks through Docker Compose.
+- The repository currently has a root `README.md` for GitHub visibility. Keep one canonical README at repository root rather than duplicating it under `laravel-app/`.
+- `laravel-app/.env` is a local runtime file and is intentionally ignored and untracked. A populated local `.env` is normal; `.env.example` must stay blank.
+- `config/flights.php` currently enables `FakeProvider` and `AviasalesProvider`. The fake provider keeps local demos and tests keyless.
+- The legacy `app/Services` classes remain in the repository for reference but are not the new domain/provider architecture.
+- Docker uses MySQL; `database/database.sqlite` is available for local use but is not the Docker database.
+- The PHP Docker image uses PHP 8.4 and pins Redis PHP extension 6.3.0 to avoid the incompatible Redis 6.4.0 `phpser` build.
+- The GitHub Actions workflow performs CI only. Deployment/CD is not configured yet.
+- The README should describe current behavior and avoid claiming features that are not implemented.

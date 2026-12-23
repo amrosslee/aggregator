@@ -11,7 +11,7 @@ COPY --from=mlocati/php-extension-installer:2 /usr/bin/install-php-extensions /u
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git unzip \
     && rm -rf /var/lib/apt/lists/* \
-    && install-php-extensions pdo_mysql intl zip bcmath opcache pcntl redis
+    && install-php-extensions pdo_mysql intl zip bcmath opcache pcntl redis-6.3.0
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 

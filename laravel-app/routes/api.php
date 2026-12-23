@@ -27,7 +27,7 @@ Route::post('register', [CustomerAuthController::class, 'register']);
 
 Route::prefix('v1')->group(function () {
     // Route::get('flights/list', ListAllFlightsController::class);
-    Route::get('search', [SearchController::class, 'search']);
+    Route::get('flights/search', [SearchController::class, 'search']);
     // Route::get('getLocationByIp/{ip}', GetConfigJsons::class);
     Route::get('configs/{locale?}', GetConfigJsons::class);
 });

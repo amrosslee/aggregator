@@ -2,28 +2,20 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Domain\Flights\Services\SearchAggregator;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\SearchRequest;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Collection;
+use App\Http\Resources\FlightOfferResource;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class SearchController extends Controller
 {
-    public function search(SearchRequest $searchRequest): JsonResponse
-    {
-        $result = new Collection;
-        $enabledServices = $this->checkForEnabledServices();
-        foreach ($enabledServices as $serviceName => $enabledService) {
-            $serviceClass = 'App\\Services\\'.$enabledService['class'];
-            $service = new $serviceClass;
-            $result = $result->mergeRecursive($service->search($searchRequest));
-        }
+    public function __construct(private readonly SearchAggregator $aggregator) {}
 
-        return response()->json($result);
-    }
-
-    private function checkForEnabledServices(): array
+    public function search(SearchRequest $request): AnonymousResourceCollection
     {
-        return config('weghat-settings.enabled_services');
+        return FlightOfferResource::collection(
+            $this->aggregator->search($request->toCriteria())->all()
+        );
     }
 }

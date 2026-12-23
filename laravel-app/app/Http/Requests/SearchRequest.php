@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Domain\Flights\DTO\SearchCriteria;
+use DateTimeImmutable;
 use Illuminate\Foundation\Http\FormRequest;
 
 class SearchRequest extends FormRequest
@@ -14,6 +16,14 @@ class SearchRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'origin' => ['required', 'regex:/^[A-Z]{3}$/'],
+            'destination' => ['required', 'regex:/^[A-Z]{3}$/', 'different:origin'],
+            'date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],
+            'return_date' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:date'],
+            'adults' => ['sometimes', 'integer', 'min:1', 'max:9'],
+            'cabin' => ['sometimes', 'in:economy,premium_economy,business,first'],
+            'currency' => ['sometimes', 'regex:/^[A-Z]{3}$/'],
+            /*
             'curr' => 'string',
             'fly_from' => ['required', 'string'],
             'fly_to' => 'string',
@@ -72,6 +82,22 @@ class SearchRequest extends FormRequest
             // 'select_stop_airport' => 'string',
             // 'select_stop_airport_exclude' => 'boolean',
             // 'enable_vi' => 'boolean',
+            */
         ];
+    }
+
+    public function toCriteria(): SearchCriteria
+    {
+        $data = $this->validated();
+
+        return new SearchCriteria(
+            origin: $data['origin'],
+            destination: $data['destination'],
+            departureDate: new DateTimeImmutable($data['date']),
+            returnDate: isset($data['return_date']) ? new DateTimeImmutable($data['return_date']) : null,
+            adults: $data['adults'] ?? 1,
+            cabin: $data['cabin'] ?? 'economy',
+            currency: $data['currency'] ?? 'USD',
+        );
     }
 }
